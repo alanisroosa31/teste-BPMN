@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1f1avuo" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.13.1">
+  <bpmn:process id="Process_06x5343" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_007jnzx" name="Solicitação de reset">
+      <bpmn:outgoing>Flow_1hlylae</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1hlylae" sourceRef="StartEvent_007jnzx" targetRef="Activity_0ssr39v" />
+    <bpmn:serviceTask id="Activity_0ssr39v" name="Validar email no DB">
+      <bpmn:incoming>Flow_1hlylae</bpmn:incoming>
+      <bpmn:outgoing>Flow_0m94cqt</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_0oxdcrr" name="Email existe ?">
+      <bpmn:incoming>Flow_0m94cqt</bpmn:incoming>
+      <bpmn:outgoing>Flow_05ul1ko</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1oeh9lg</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0m94cqt" sourceRef="Activity_0ssr39v" targetRef="Gateway_0oxdcrr" />
+    <bpmn:endEvent id="Event_0g2x2wg" name="Usuário não encontrado">
+      <bpmn:incoming>Flow_05ul1ko</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_05ul1ko" name="Não" sourceRef="Gateway_0oxdcrr" targetRef="Event_0g2x2wg" />
+    <bpmn:sequenceFlow id="Flow_1oeh9lg" name="Sim" sourceRef="Gateway_0oxdcrr" targetRef="Activity_05rga8w" />
+    <bpmn:serviceTask id="Activity_05rga8w" name="Gerar e enviar token por email">
+      <bpmn:incoming>Flow_1oeh9lg</bpmn:incoming>
+      <bpmn:outgoing>Flow_0q2uecj</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0q2uecj" sourceRef="Activity_05rga8w" targetRef="Activity_0ja9fga" />
+    <bpmn:userTask id="Activity_0ja9fga" name="Inserir nova senha e token">
+      <bpmn:incoming>Flow_0q2uecj</bpmn:incoming>
+      <bpmn:outgoing>Flow_16c21np</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_1nbgjba" name="Senha alterada">
+      <bpmn:incoming>Flow_16c21np</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_16c21np" sourceRef="Activity_0ja9fga" targetRef="Event_1nbgjba" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_06x5343">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_007jnzx">
+        <dc:Bounds x="172" y="112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="156" y="155" width="69" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1esryqe_di" bpmnElement="Activity_0ssr39v">
+        <dc:Bounds x="280" y="90" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0oxdcrr_di" bpmnElement="Gateway_0oxdcrr" isMarkerVisible="true">
+        <dc:Bounds x="455" y="105" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="445" y="81" width="69" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0g2x2wg_di" bpmnElement="Event_0g2x2wg">
+        <dc:Bounds x="582" y="192" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="570" y="235" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_14im6mr_di" bpmnElement="Activity_05rga8w">
+        <dc:Bounds x="590" y="90" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0uwyvqa_di" bpmnElement="Activity_0ja9fga">
+        <dc:Bounds x="780" y="90" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1nbgjba_di" bpmnElement="Event_1nbgjba">
+        <dc:Bounds x="972" y="112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="953" y="155" width="75" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1hlylae_di" bpmnElement="Flow_1hlylae">
+        <di:waypoint x="208" y="130" />
+        <di:waypoint x="280" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0m94cqt_di" bpmnElement="Flow_0m94cqt">
+        <di:waypoint x="380" y="130" />
+        <di:waypoint x="455" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05ul1ko_di" bpmnElement="Flow_05ul1ko">
+        <di:waypoint x="480" y="155" />
+        <di:waypoint x="480" y="210" />
+        <di:waypoint x="582" y="210" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="529" y="193" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1oeh9lg_di" bpmnElement="Flow_1oeh9lg">
+        <di:waypoint x="505" y="130" />
+        <di:waypoint x="590" y="130" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="530" y="112" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0q2uecj_di" bpmnElement="Flow_0q2uecj">
+        <di:waypoint x="690" y="130" />
+        <di:waypoint x="780" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16c21np_di" bpmnElement="Flow_16c21np">
+        <di:waypoint x="880" y="130" />
+        <di:waypoint x="972" y="130" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
